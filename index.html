@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ethan's World - a futuristic personal website about football, ICT and AI.">
+  <title>Ethan's World | Ethan</title>
+  <style>
+    :root {
+      --bg: #050816;
+      --bg2: #0a1025;
+      --card: rgba(13, 24, 53, .72);
+      --text: #eef7ff;
+      --muted: #a9b8d0;
+      --cyan: #22d3ee;
+      --blue: #4f7cff;
+      --purple: #8b5cf6;
+      --line: rgba(125, 211, 252, .18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(79,124,255,.20), transparent 28%),
+        radial-gradient(circle at 85% 20%, rgba(139,92,246,.16), transparent 30%),
+        linear-gradient(135deg, var(--bg), var(--bg2));
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .16;
+      background-image:
+        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+      z-index: -1;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 92%); margin: auto; }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 20;
+      background: rgba(5,8,22,.68);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-weight: 900;
+      letter-spacing: .5px;
+      font-size: 1.25rem;
+    }
+
+    .logo span { color: var(--cyan); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      list-style: none;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .nav-links a { transition: .25s; }
+    .nav-links a:hover { color: var(--cyan); }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      padding: 110px 0 70px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: .78rem;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 9vw, 7rem);
+      line-height: .9;
+      letter-spacing: -5px;
+      margin-bottom: 24px;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, var(--cyan), #7dd3fc, #a78bfa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.8;
+    }
+
+    .buttons { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+
+    .btn {
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      transition: .25s;
+      font-weight: 800;
+    }
+
+    .btn.primary {
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      border: none;
+      box-shadow: 0 10px 35px rgba(79,124,255,.25);
+    }
+
+    .btn:hover { transform: translateY(-3px); }
+
+    .orb {
+      width: min(360px, 75vw);
+      aspect-ratio: 1;
+      margin: auto;
+      border-radius: 50%;
+      position: relative;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 35% 30%, #7dd3fc, #4f7cff 30%, #25155c 67%, #080b1d 70%);
+      box-shadow:
+        0 0 60px rgba(34,211,238,.22),
+        inset 0 0 70px rgba(255,255,255,.13);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .orb::before, .orb::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(125,211,252,.35);
+      border-radius: 50%;
+    }
+    .orb::before { inset: -25px; transform: rotate(25deg) scaleY(.35); }
+    .orb::after { inset: -25px; transform: rotate(-25deg) scaleY(.35); }
+
+    .ball {
+      font-size: 7rem;
+      filter: drop-shadow(0 15px 25px rgba(0,0,0,.4));
+      animation: spin 8s linear infinite;
+    }
+
+    @keyframes float { 50% { transform: translateY(-15px); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    section { padding: 100px 0; }
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      margin-bottom: 14px;
+    }
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 700px;
+      line-height: 1.7;
+      margin-bottom: 35px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      transition: transform .3s, border-color .3s;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(34,211,238,.55);
+    }
+
+    .icon { font-size: 2rem; margin-bottom: 14px; }
+    .card h3 { margin-bottom: 9px; }
+    .card p { color: var(--muted); line-height: 1.7; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 22px 10px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.035);
+      border: 1px solid var(--line);
+    }
+    .stat strong { display: block; font-size: 2rem; color: var(--cyan); }
+    .stat span { color: var(--muted); font-size: .9rem; }
+
+    .timeline {
+      border-left: 2px solid rgba(34,211,238,.35);
+      padding-left: 25px;
+      display: grid;
+      gap: 22px;
+    }
+
+    .timeline-item { position: relative; }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -34px;
+      top: 5px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 20px rgba(34,211,238,.7);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: .75rem;
+      color: var(--cyan);
+      background: rgba(34,211,238,.08);
+      border: 1px solid rgba(34,211,238,.2);
+      margin-bottom: 8px;
+    }
+
+    .goal {
+      padding: 35px;
+      border-radius: 28px;
+      border: 1px solid rgba(139,92,246,.35);
+      background:
+        radial-gradient(circle at 80% 20%, rgba(139,92,246,.18), transparent 35%),
+        rgba(13,24,53,.7);
+      text-align: center;
+    }
+
+    .goal h3 { font-size: clamp(1.7rem, 4vw, 2.8rem); margin-bottom: 12px; }
+    .goal p { color: var(--muted); line-height: 1.8; max-width: 700px; margin: auto; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-auto-rows: 180px;
+      gap: 15px;
+    }
+
+    .gallery-item {
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(34,211,238,.12), rgba(139,92,246,.14)),
+        #0b1229;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+    }
+
+    .gallery-item:first-child { grid-row: span 2; }
+    .gallery-item strong { color: var(--text); font-size: 1.2rem; display: block; margin-bottom: 7px; }
+
+    .contact {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 25px;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+      padding: 25px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 13px 14px;
+      color: var(--text);
+      background: rgba(255,255,255,.04);
+      outline: none;
+      font: inherit;
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    input:focus, textarea:focus { border-color: var(--cyan); }
+
+    footer {
+      padding: 35px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+
+    #topBtn {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 45px;
+      height: 45px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(8,14,35,.8);
+      color: var(--text);
+      cursor: pointer;
+      display: none;
+      z-index: 30;
+    }
+
+    @media (max-width: 850px) {
+      .hero-grid, .contact { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .gallery { grid-template-columns: 1fr 1fr; }
+      .gallery-item:first-child { grid-row: auto; }
+      .nav-links { display: none; }
+      h1 { letter-spacing: -3px; }
+    }
+
+    @media (max-width: 560px) {
+      .cards, .stats, .gallery { grid-template-columns: 1fr; }
+      .hero { padding-top: 95px; }
+      section { padding: 70px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#home" class="logo">ETHAN<span>'S WORLD</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#school">School</a></li>
+      <li><a href="#hobbies">Hobbies</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#goals">Goals</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <div class="eyebrow">Welcome to my digital world</div>
+      <h1>I'm <span>Ethan.</span></h1>
+      <p>
+        I'm a Year 7 student who loves football and ICT. I'm also learning about
+        artificial intelligence and dreaming of becoming one of the greatest
+        footballers in history.
+      </p>
+      <div class="buttons">
+        <a class="btn primary" href="#about">Explore My World →</a>
+        <a class="btn" href="#goals">See My Goals</a>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="orb">
+        <div class="ball">⚽</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="about">
+    <div class="container reveal">
+      <div class="eyebrow">01 / About Me</div>
+      <h2 class="section-title">Meet Ethan</h2>
+      <p class="section-subtitle">
+        I'm Ethan, a young football fan and ICT enthusiast. I enjoy discovering
+        new technology, learning about AI, and improving my football skills.
+      </p>
+
+      <div class="stats">
+        <div class="stat"><strong>10</strong><span>Years Old</span></div>
+        <div class="stat"><strong>7</strong><span>Year Group</span></div>
+        <div class="stat"><strong>⚽</strong><span>Football Lover</span></div>
+        <div class="stat"><strong>AI</strong><span>Learning</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="school">
+    <div class="container reveal">
+      <div class="eyebrow">02 / School</div>
+      <h2 class="section-title">My School Life</h2>
+      <p class="section-subtitle">
+        I attend <strong>Kingscare Universal School</strong>. My favorite subject is
+        Mathematics, and I'm especially interested in ICT and technology.
+      </p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="icon">🏫</div>
+          <h3>Kingscare Universal School</h3>
+          <p>My school is where I learn, grow, make friends and discover new ideas.</p>
+        </article>
+        <article class="card">
+          <div class="icon">➗</div>
+          <h3>Favorite Subject</h3>
+          <p>Mathematics is my favorite subject because I enjoy solving problems and challenges.</p>
+        </article>
+        <article class="card">
+          <div class="icon">💻</div>
+          <h3>ICT</h3>
+          <p>Technology is one of my interests, and I'm excited to keep learning new digital skills.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="hobbies">
+    <div class="container reveal">
+      <div class="eyebrow">03 / Hobbies</div>
+      <h2 class="section-title">What I Love</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="icon">⚽</div>
+          <h3>Football</h3>
+          <p>Football is my biggest passion. I love playing, practicing and getting better.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🧠</div>
+          <h3>AI</h3>
+          <p>I'm learning how artificial intelligence works and how it can be used responsibly.</p>
+        </article>
+        <article class="card">
+          <div class="icon">💻</div>
+          <h3>ICT</h3>
+          <p>I enjoy computers and exploring what I can create with technology.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container reveal">
+      <div class="eyebrow">04 / Projects</div>
+      <h2 class="section-title">My Projects</h2>
+      <p class="section-subtitle">
+        This section can grow as I create more things. Here are some project ideas for my digital journey.
+      </p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="tag">CURRENT</span>
+          <h3>My Personal Website</h3>
+          <p class="section-subtitle">Building Ethan's World as my own futuristic online portfolio.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="tag">LEARNING</span>
+          <h3>AI Experiments</h3>
+          <p class="section-subtitle">Learning how AI works and exploring creative ways to use it responsibly.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="tag">NEXT</span>
+          <h3>Football Journey</h3>
+          <p class="section-subtitle">Training, practicing and setting goals as I work toward becoming a great footballer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="goals">
+    <div class="container reveal">
+      <div class="eyebrow">05 / Goals</div>
+      <div class="goal">
+        <h3>My Big Dream: Become a Footballer ⚽</h3>
+        <p>
+          My dream is to become the best footballer I can be and work toward being
+          remembered as one of the greatest in football history. I'll keep learning,
+          practicing and improving one step at a time.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container reveal">
+      <div class="eyebrow">06 / Gallery</div>
+      <h2 class="section-title">My Gallery</h2>
+      <p class="section-subtitle">Add your own photos, football moments, school projects and artwork here.</p>
+
+      <div class="gallery">
+        <div class="gallery-item">
+          <div><strong>⚽ Football Moment</strong>Replace this box with a favorite football photo.</div>
+        </div>
+        <div class="gallery-item">
+          <div><strong>💻 ICT</strong>Add a photo of a project.</div>
+        </div>
+        <div class="gallery-item">
+          <div><strong>🤖 AI</strong>Add an AI project image.</div>
+        </div>
+        <div class="gallery-item">
+          <div><strong>🏫 School</strong>Add a school-project image.</div>
+        </div>
+        <div class="gallery-item">
+          <div><strong>🏆 Goals</strong>Add a football achievement.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container reveal">
+      <div class="eyebrow">07 / Contact</div>
+      <h2 class="section-title">Say Hello</h2>
+      <div class="contact">
+        <div>
+          <p class="section-subtitle">
+            Thanks for visiting Ethan's World! For a real public website,
+            ask a parent or guardian before adding personal contact details.
+          </p>
+          <div class="card">
+            <div class="icon">🌐</div>
+            <h3>Keep Exploring</h3>
+            <p>Football. ICT. AI. Learning. Creating. Dreaming big.</p>
+          </div>
+        </div>
+
+        <form onsubmit="sendMessage(event)">
+          <input id="name" type="text" placeholder="Your name" required>
+          <input id="email" type="email" placeholder="Your email" required>
+          <textarea id="message" placeholder="Your message" required></textarea>
+          <button class="btn primary" type="submit">Send Message →</button>
+          <small id="formMessage" style="color: var(--muted);"></small>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© <span id="year"></span> Ethan's World • Built with curiosity, football and technology.</p>
+  </div>
+</footer>
+
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('show');
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  window.addEventListener('scroll', () => {
+    document.getElementById('topBtn').style.display =
+      window.scrollY > 500 ? 'block' : 'none';
+  });
+
+  function sendMessage(event) {
+    event.preventDefault();
+    document.getElementById('formMessage').textContent =
+      "Thanks! This demo form is ready to connect to a real service later.";
+  }
+</script>
+
+</body>
+</html>
